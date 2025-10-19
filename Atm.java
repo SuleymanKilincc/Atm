@@ -23,15 +23,19 @@ public class Atm {
                 bakiye += yatirilanMiktar; 
                 System.out.println("Para yatırma işlemi başarılı.");
                 break;
-            case 2:
-                
-               
-            System.out.print("Çekmek istediğiniz miktar: ");
-                int cekilenMiktar = scanner.nextInt();
-                
-                bakiye -= cekilenMiktar; 
-                System.out.println("Para çekme işlemi başarılı.");
-                break;
+            
+               case 2:
+    
+        System.out.print("Çekmek istediğiniz miktar: ");
+        int cekilenMiktar = scanner.nextInt();
+
+        if (cekilenMiktar > bakiye) {
+        System.out.println("Yetersiz bakiye! İşlem gerçekleştirilemedi.");
+        } else {
+        bakiye -= cekilenMiktar; 
+        System.out.println("Para çekme işlemi başarılı.");
+    }
+    break;
             default:
               
             System.out.println("Geçersiz bir seçim yaptınız.");
